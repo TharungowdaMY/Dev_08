@@ -1,10 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>AI Emotion Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+
+<nav>
+    {% if session.get('user_id') %}
+        Welcome {{ session.get('username') }} |
+        <a href="/feed">Feed</a> |
+        <a href="/create_post">Create Post</a> |
+        <a href="/dashboard">Dashboard</a> |
+        <a href="/notifications">Notifications</a> |
+        <a href="/logout">Logout</a>
+    {% endif %}
+</nav>
+
+<hr>
+
+<div>
+    {% block content %}{% endblock %}
+</div>
 
 </body>
 </html>

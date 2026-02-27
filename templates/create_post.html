@@ -1,10 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% block content %}
 
-</body>
-</html>
+<h2>Create Post</h2>
+
+<form method="POST">
+    <textarea name="content" rows="4" placeholder="Write your feelings..." required></textarea><br><br>
+
+    <label>Emotion:</label>
+    <select name="emotion" required>
+        <option value="Happy">Happy</option>
+        <option value="Sad">Sad</option>
+        <option value="Angry">Angry</option>
+        <option value="Anxious">Anxious</option>
+        <option value="Frustrated">Frustrated</option>
+    </select><br><br>
+
+    <label>Category:</label>
+    <select name="category" required>
+        <option value="College">College</option>
+        <option value="Relationships">Relationships</option>
+        <option value="Work">Work</option>
+        <option value="Family">Family</option>
+        <option value="General">General</option>
+    </select><br><br>
+
+    <button type="submit">Post</button>
+</form>
+
+{% endblock %}
